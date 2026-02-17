@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BF Laboratory | Dashboard</title>
+    <style>
+        :root {
+            --bg-color: #0f172a; 
+            --card-bg: rgba(30, 41, 59, 0.7); 
+            --accent: #38bdf8; 
+            --text: #f1f5f9; 
+            --secondary-text: #94a3b8; 
+            --lock-color: #f43f5e; 
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+            background-color: var(--bg-color);
+            background-image: radial-gradient(circle at top right, #1e293b, #0f172a);
+            color: var(--text);
+            margin: 0;
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .main-header {
+            margin: 0;
+            font-weight: 800;
+            font-size: 2.5rem;
+            letter-spacing: -1px;
+            background: linear-gradient(to right, #fff, var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .clock {
+            font-family: 'Courier New', monospace;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--accent);
+            background: rgba(56, 189, 248, 0.1);
+            padding: 8px 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.1);
+        }
+
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            padding: 25px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+        }
+
+        h2 {
+            margin-top: 0;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 12px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        ul { list-style: none; padding: 0; }
+        li { margin: 14px 0; }
+        
+        a { 
+            text-decoration: none; 
+            color: var(--text); 
+            font-weight: 400;
+            transition: color 0.2s;
+            display: block;
+        }
+
+        a:hover { color: var(--accent); }
+
+        .editable-list {
+            outline: none;
+            padding: 15px;
+            background: rgba(15, 23, 42, 0.5);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            min-height: 120px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: var(--secondary-text);
+            overflow-y: auto;
+        }
+
+        .editable-list:focus { 
+            border-color: var(--accent); 
+            color: var(--text);
+        }
+
+        .password-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 150px;
+        }
+
+        .btn-lock {
+            background: var(--accent);
+            color: #0f172a;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .pw-footer {
+            margin-top: 15px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .btn-text {
+            background: none;
+            border: none;
+            color: var(--secondary-text);
+            cursor: pointer;
+            font-size: 0.75rem;
+            text-decoration: underline;
+        }
+
+        #password-content { display: none; }
+    </style>
+</head>
+<body>
+
+    <div class="header-container">
+        <h1 class="main-header">BF Laboratory</h1>
+        <div class="clock" id="clock">00:00:00</div>
+    </div>
+
+    <div class="dashboard">
+        <div class="card">
+            <h2><span>📁</span> Administrative</h2>
+            <ul>
+                <li><a href="https://accounts.mgovcloud.in/signin?servicename=VirtualOffice&serviceurl=https%3A%2F%2Fworkplace.mgovcloud.in%2F">📩 Work Email</a></li>
+                <li><a href="http://10.150.91.93:1010/html/new/index.html">🌐 ISP Portal</a></li>
+                <li><a href="https://srm.sailisp.co.in/irj/go/km/docs/documents/Sail1/login.html">📦 ISP SRM Portal</a></li>
+                <li><a href="http://10.150.15.32/ics/login.php">📊 ICS Portal</a></li>
+                <li><a href="https://gem.gov.in/">🏛️ Gov GEM Portal</a></li>
+                <li><a href="http://10.150.5.60/biometric/">⏰ Biometric Attendance</a></li>
+                <li><a href="https://ispsankalp.sailisp.com/Account/Login">🛡️ Sankalp Safety</a></li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2><span>📝</span> Today's Issues</h2>
+            <div id="goals" class="editable-list" contenteditable="true">
+                • Click to log daily issues...
+            </div>
+        </div>
+
+        <div class="card">
+            <h2><span>🧪</span> Quality Control</h2>
+            <ul>
+                <li><a href="http://10.150.15.32/lims/login.php">🔬 LIMS Portal</a></li>
+                <li><a href="http://10.150.15.32:8080/smsrcl/SMSViewIndex.jsp">📜 SMS HM Report</a></li>
+                <li><a href="http://10.150.15.32/l2/index.php">🔥 BF PMI</a></li>
+                <li><a href="http://10.150.15.32/lms/view/overview.php">⚙️ TLMS</a></li>
+                <li><a href="http://10.150.15.32/sinter/login.php">🏗️ Sinter Dash</a></li>
+                <li><a href="http://10.150.15.32/bmp/">🪵 RMHP Dash</a></li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2><span>🔐</span> My Passwords</h2>
+            <div id="password-lock" class="password-container">
+                <button class="btn-lock" onclick="unlockPasswords()">Unlock Section</button>
+                <label style="font-size: 0.8rem; color: var(--secondary-text); margin-top: 10px;">
+                    <input type="checkbox" id="remember-pin"> Keep unlocked for this session
+                </label>
+            </div>
+            
+            <div id="password-content">
+                <div id="pw-list" class="editable-list" contenteditable="true">
+                    • Edit your passwords here...
+                </div>
+                <div class="pw-footer">
+                    <button class="btn-text" onclick="resetPin()">Change PIN</button>
+                    <button class="btn-text" onclick="lockPasswords()">Lock Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Clock functionality
+        function updateClock() {
+            const now = new Date();
+            document.getElementById('clock').innerText = now.toLocaleTimeString();
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        const goalBox = document.getElementById('goals');
+        const pwBox = document.getElementById('pw-list');
+        const rememberCheck = document.getElementById('remember-pin');
+
+        // Load saved data
+        window.onload = () => {
+            if (localStorage.getItem('myDailyGoals')) goalBox.innerHTML = localStorage.getItem('myDailyGoals');
+            if (localStorage.getItem('mySecureData')) pwBox.innerHTML = localStorage.getItem('mySecureData');
+            if (sessionStorage.getItem('pinUnlocked') === 'true') showUnlocked();
+        };
+
+        // Save on every keypress/change
+        goalBox.addEventListener('input', () => localStorage.setItem('myDailyGoals', goalBox.innerHTML));
+        pwBox.addEventListener('input', () => localStorage.setItem('mySecureData', pwBox.innerHTML));
+
+        function getStoredPin() { return localStorage.getItem('userPin') || "1234"; }
+
+        function unlockPasswords() {
+            const entry = prompt("Enter PIN:");
+            if (entry === getStoredPin()) {
+                if (rememberCheck.checked) sessionStorage.setItem('pinUnlocked', 'true');
+                showUnlocked();
+            } else if (entry !== null) {
+                alert("Incorrect PIN");
+            }
+        }
+
+        function showUnlocked() {
+            document.getElementById('password-lock').style.display = 'none';
+            document.getElementById('password-content').style.display = 'block';
+        }
+
+        function lockPasswords() {
+            sessionStorage.removeItem('pinUnlocked');
+            document.getElementById('password-lock').style.display = 'flex';
+            document.getElementById('password-content').style.display = 'none';
+        }
+
+        function resetPin() {
+            const oldPin = prompt("Confirm current PIN:");
+            if (oldPin === getStoredPin()) {
+                const newPin = prompt("Enter new PIN:");
+                if (newPin && newPin.trim()) {
+                    localStorage.setItem('userPin', newPin);
+                    alert("PIN updated!");
+                }
+            } else { alert("Auth failed."); }
+        }
+    </script>
+</body>
+</html>
